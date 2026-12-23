@@ -1,0 +1,20 @@
+# Normalize line endings for text assets
+* text=auto
+*.cs      text diff=csharp
+*.unity   text merge=unityyamlmerge eol=lf
+*.prefab  text merge=unityyamlmerge eol=lf
+*.asset   text merge=unityyamlmerge eol=lf
+*.meta    text eol=lf
+*.mat     text merge=unityyamlmerge eol=lf
+*.physicsMaterial2D text merge=unityyamlmerge eol=lf
+
+# Binary assets
+*.png binary
+*.jpg binary
+*.wav binary
+*.mp3 binary
+*.fbx binary
+
+# Git LFS: when you add large art/audio, install git-lfs and run
+#   git lfs install && git lfs track "*.psd" "*.fbx" "*.wav"
+# (the starter sprites are tiny, so they're stored as normal Git blobs)
