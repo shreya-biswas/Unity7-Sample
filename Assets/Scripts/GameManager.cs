@@ -19,7 +19,11 @@ public class GameManager : MonoBehaviour
 
     void Start()
     {
+#if UNITY_7000_0_OR_NEWER
+        totalCoins = FindObjectsByType<Collectible>().Length;
+#else
         totalCoins = FindObjectsByType<Collectible>(FindObjectsSortMode.None).Length;
+#endif
         var pc = FindAnyObjectByType<PlayerController2D>();
         if (pc != null) player = pc.transform;
     }

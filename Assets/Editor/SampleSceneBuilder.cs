@@ -1,7 +1,9 @@
 using System.IO;
 using UnityEditor;
+using UnityEditor.PackageManager;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 /// <summary>
 /// Builds the sample scene (Assets/Scenes/Main.unity) the first time the project is opened,
@@ -21,6 +23,9 @@ public static class SampleSceneBuilder
         EditorApplication.delayCall += TryAutoBuild;
     }
 
+    const string UrpPackage = "com.unity.render-pipelines.universal";
+    const string UrpRequestedKey = "Unity7Sample.UrpRequested";
+
     static void TryAutoBuild()
     {
         if (EditorApplication.isCompiling || EditorApplication.isUpdating)
@@ -28,8 +33,26 @@ public static class SampleSceneBuilder
             EditorApplication.delayCall += TryAutoBuild;
             return;
         }
+
+        // Unity 7 no longer supports the Built-In Render Pipeline, so URP must be installed
+        // and assigned before anything renders. Install it once; Assets/Editor/URP/URPSetup.cs
+        // creates and assigns the 2D URP asset (and rebuilds the scene) after it compiles.
+        if (GraphicsSettings.defaultRenderPipeline == null)
+        {
+            if (!IsUrpInstalled() && !SessionState.GetBool(UrpRequestedKey, false))
+            {
+                SessionState.SetBool(UrpRequestedKey, true);
+                Debug.Log("[Unity7 Sample] Installing the Universal Render Pipeline package...");
+                Client.Add(UrpPackage); // the editor picks the URP version that matches it
+            }
+            return;
+        }
+
         if (!File.Exists(ScenePath)) Build();
     }
+
+    static bool IsUrpInstalled() =>
+        System.Type.GetType("UnityEngine.Rendering.Universal.UniversalRenderPipelineAsset, Unity.RenderPipelines.Universal.Runtime") != null;
 
     [MenuItem("Tools/Unity7 Sample/Rebuild Scene")]
     public static void Build()
