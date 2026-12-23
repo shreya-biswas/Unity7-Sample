@@ -35,3 +35,7 @@ Thumbs.db
 *.unitypackage
 sysinfo.txt
 crashlytics-build.properties
+
+# Unity 7 .NET tooling (regenerated per machine; NuGet.config holds a local editor path)
+NuGet.config
+global.json
