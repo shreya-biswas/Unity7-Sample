@@ -39,3 +39,6 @@ crashlytics-build.properties
 # Unity 7 .NET tooling (regenerated per machine; NuGet.config holds a local editor path)
 NuGet.config
 global.json
+
+# Unity 7 generated analyzer props
+*.gen.props
